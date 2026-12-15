@@ -1,10 +1,10 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
   name: Sharp triangle area ratios in lobes of real-rooted polynomials
-  description: The supremal fraction of a polynomial lobe covered by a triangle is about 0.895530951209085.
-    It is never attained. An even family of polynomials approaches the bound, with a best integer
-    exponent at every fixed outer root.
+  description: For triangles with a side on the axis in a lobe of a real-rooted polynomial, the
+    sharp area ratio lies in an explicit interval of width 10⁻³³ and is never attained. A one-parameter
+    family of polynomials has an optimal integer exponent for each outer root distance greater than
+    one. The maxima converge to the sharp ratio.
   authors:
     - Chen Yanxi
   license: Apache-2.0
@@ -14,12 +14,12 @@ sources:
   - title: Sharp triangle area ratios in lobes of real-rooted polynomials
     authors:
       - Chen Yanxi
-    id: output/pdf/LobeTriangles.pdf
+    id: https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/e1c97988a1762852df6718f8cca25b37a4ce6739/output/pdf/LobeTriangles.pdf
     type: paper
     relationship: formalizes
     location: Theorems 1.1 and 1.2
-    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
-      the limits of the formalization.
+    note: Companion paper, version 1.0.0, developed alongside the proof. The alignment below identifies
+      the statements and the limits of the formalization.
   - title: 'Triangle drawn in region bounded by x-axis and polynomial with all real roots: supremum
       of ratio of areas?'
     authors:
@@ -45,7 +45,7 @@ related_formalizations:
   - id: https://github.com/yxchen-leo/open-math-agents/tree/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947
     relationship: builds-on
     note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
-      updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+      updates the toolchain and adds comparisons with the paper. See the README for attribution.
 classification:
   arxiv:
     - math.CA
@@ -63,7 +63,7 @@ automation:
       tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
         separate credit.
   notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
-    computation, verification and writing. See docs/contributions.md for attribution.
+    computation, verification and writing. See the README for attribution.
 status:
   scope: Theorem 1.1 via the contact and moment equations including strict bounds of width 10⁻³³
     and nonattainment. Theorem 1.2 including the geometric formulation, a finite bound on an attaining
@@ -244,5 +244,3 @@ alignment:
 acknowledgements: Dan asked the question. strickvl supplied the benchmark. The affine and approximation
   arguments adapt contributions by bigdegenenergy and para1lel, the latter following ordinarybob.
   The work of Zinc-acetate on even lobes and the contact analysis of yuka30240 informed the comparison.
-repository:
-  role: substantive-development
