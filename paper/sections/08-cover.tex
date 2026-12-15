@@ -1,0 +1,108 @@
+\section{Finite verification of the upper bound}\label{sec:cover}
+\subsection{Cover and data}
+The proof uses 143 numbered blocks from the Lean project in~\cite{repo}.
+Each block in \tx{LobeTriangles/Survey.lean} provides a route and
+a nonnegative integer. The separate implementation \tx{computations/audit\_cover.py}
+reads these same integers. We specify the verification so that it can
+also be performed independently of the search that selected the trials.
+
+Start with a choice of present signs. Use the intervals for $s,t$ in
+\eqref{eq:frame}, reducing the corresponding interval to a point when
+a sign is absent. Split $y$ at $3/5$, taking $[0,3/5]$ and
+$[3/5,t_1]$. Extra points with $y>t$ cause no problem since the claim
+within a box is conditional on \eqref{eq:frame}. A split halves one
+coordinate interval, retaining the midpoint in each child. Each route
+encodes a sequence of children by base-eight digits, most significant
+first with leading zeros retained. Digits $0,1$ are the two $s$ halves,
+$2,3$ the $t$ halves and $4,5$ the $y$ halves. At every branch both
+halves of a single coordinate must occur.
+
+Inside a block read the integer from its low bits. A nonzero two-bit
+field $i$ means split coordinate $i$ in order $s,t,y$. The next 14
+bits give the bit length of the first subtree, followed by both subtrees
+in order. A zero field with next bit zero invokes
+Section~\ref{sec:center}, allowed only for both signs present,
+$\abs{s+W},\abs{t-W}\le10^{-3}$ and $y_1\le2\cdot10^{-3}$. These tests
+imply \eqref{eq:central}. A zero field with next bit one gives an
+explicit trial as follows.
+\begin{enumerate}
+\item Read bit widths $w,d,m$ using $5,5,6$ bits. Read six $w$-bit
+integers, subtract $2^{w-1}$ from each, and divide by $2^d$. For the
+resulting $a,b,c,d',i,j$ take the coefficients of $P$ to be
+$(1+a,4b,4c,6d')$ in ascending order and take $l=i-T_0,r=j+T_0$ with
+$T_0=0.682653696697675$.
+\item Two $m$-bit integers divided by $2^m$ supply the middle masses for
+the two endpoint rules. The two-node test sets the mass to zero instead.
+\item A flag bit selects four ten-bit codes (zero) or four four-bit
+indices (one) into the zero-based list
+\[
+ (0,1,65,17,33,256,9,97,129,49,5,113,25,81,41,121).
+\]
+The codes are ordered by endpoint, then by sign $+1,-1$. Use only the
+first pair for a two-node test. For code $k$, perform
+$j=\min(\lfloor k/256\rfloor,2)$ prefix replacements with terminal
+checks. With $h=k-256j$, finish by a prefix test if $h=0$ and by
+double division at $(h-1)/128$ otherwise.
+\end{enumerate}
+
+\begin{table}[tb]
+\centering
+\caption{Explicit trials obtained by decoding the cover. A root flag
+refers to the endpoint of the inner interval.}\label{tab:cover}
+\begin{tabular}{ccrr}
+\toprule
+Left root&Right root&$y\le 3/5$&$y\ge3/5$\\
+\midrule
+No&No&28&2\\
+Yes&No&81&8\\
+No&Yes&316&13\\
+Yes&Yes&3115&50\\
+\midrule
+\multicolumn{2}{c}{Total}&3540&73\\
+\bottomrule
+\end{tabular}
+\end{table}
+At each explicit trial apply the tests of Sections~\ref{sec:rule}
+and~\ref{sec:boxes}. The decoding gives Table~\ref{tab:cover} and 69
+additional leaves handled by Section~\ref{sec:center}. All subtree
+lengths and routes are checked. Coverage follows by induction on the
+splits, since every parent is the union of its two children.
+
+\subsection{Arithmetic for an independent reproduction}
+Use rational intervals with endpoints rounded out to multiples of
+$2^{-152}$. For logarithms remove powers of two to put the argument
+$x$ in $[1,2]$, set $t=(x-1)/(x+1)$ and sum
+$2\sum_{j=0}^{34}t^{2j+1}/(2j+1)$. The error is at most $3/3^{71}$,
+also for $\log 2$. For the moments take $D$ in the interval with
+endpoints $1.880214935197889818$ and $1.880214935197889819$, justified
+in Section~\ref{sec:precision}. Expand $\exp(-Dx^2)$ through degree 48
+in $-Dx^2$, with absolute error at most $2^{50}/49!$.
+The bare integrals on $[-1,1]$ are
+\begin{align*}
+ v_j&=\int_{-1}^1x^j\dd x=\frac{1-(-1)^{j+1}}{j+1},\qquad
+ u_j=\int_{-1}^1x^j\log(1+x)\dd x,\\
+ u_0&=2\log2-2,\qquad
+ (j+1)u_j=2\log2-j u_{j-1}-v_j\quad(j\ge1).
+\end{align*}
+The recurrence follows by integrating the derivative of
+$x^j(1+x)\log(1+x)$, and reflection gives $\log(1-x)$.
+Subtract the moment two places higher to include $1-x^2$. In the
+unnormalized integral an error allowance of eight times the exponential
+error suffices since $\abs{(1-x^2)\log(1+x)}\le4$.
+This gives the moments $\Ex x^j$ through $j=14$ and
+$\Ex[x^j\ell_1]$ through $j=6$. Compute $T$ from
+$T^2=1-2Z/(1-2DZ)$ by integer square roots.
+
+For clarity, the following are rounded-down margins from the interval
+calculation. All ordinary corner scores exceed $1.67\cdot10^{-10}$,
+all two-node scores exceed $1.47\cdot10^{-5}$, and the three central
+pivots exceed $0.5238,0.3853,0.0107$, respectively. The mass and
+cross-multiplied ratio checks and all polynomial tests pass. Running
+\tx{python -B computations/audit\_cover.py} at the repository root
+reproduces the bounds. The formal proof separately uses decimal
+intervals and kernel reduction of the integer tests.
+
+Thus \eqref{eq:gain} holds throughout the frame. Lemma~\ref{lem:strict}
+gives a strict bound for every triangle. Together with
+Section~\ref{sec:family} and the bounds in Section~\ref{sec:precision},
+this proves Theorem~\ref{th:main}.

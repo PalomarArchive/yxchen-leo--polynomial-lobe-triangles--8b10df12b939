@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LobeTrianglesClaim.value",
+    "LobeTrianglesClaim.digits",
+    "LobeTrianglesClaim.not_attained",
+    "LobeTrianglesClaim.fixed",
+    "LobeTrianglesClaim.limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

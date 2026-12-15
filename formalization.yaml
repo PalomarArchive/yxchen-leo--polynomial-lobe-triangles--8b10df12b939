@@ -1,0 +1,248 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Sharp triangle area ratios in lobes of real-rooted polynomials
+  description: The supremal fraction of a polynomial lobe covered by a triangle is about 0.895530951209085.
+    It is never attained. An even family of polynomials approaches the bound, with a best integer
+    exponent at every fixed outer root.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Sharp triangle area ratios in lobes of real-rooted polynomials
+    authors:
+      - Chen Yanxi
+    id: output/pdf/LobeTriangles.pdf
+    type: paper
+    relationship: formalizes
+    location: Theorems 1.1 and 1.2
+    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
+      the limits of the formalization.
+  - title: 'Triangle drawn in region bounded by x-axis and polynomial with all real roots: supremum
+      of ratio of areas?'
+    authors:
+      - Dan
+    id: https://mathoverflow.net/questions/441947
+    type: web discussion
+    relationship: adapts
+    note: The benchmark normalizes the triangle. Here the comparison starts from arbitrary admissible
+      triangles and plane area.
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/blob/06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1/statements/mo-441947.lean
+    relationship: adapts
+    note: Normalized benchmark by strickvl.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/256823
+    relationship: adapts
+    note: Affine inclusion by bigdegenenergy.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/261786
+    relationship: adapts
+    note: Transfer to polynomials by para1lel following a note by ordinarybob.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/294971
+    relationship: builds-on
+    note: Original single-file proof submission.
+  - id: https://github.com/yxchen-leo/open-math-agents/tree/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947
+    relationship: builds-on
+    note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
+      updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+classification:
+  arxiv:
+    - math.CA
+    - math.MG
+  msc2020:
+    - 26C05
+    - 26D15
+    - 52A40
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - GPT-6
+      tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
+        separate credit.
+  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
+    computation, verification and writing. See docs/contributions.md for attribution.
+status:
+  scope: Theorem 1.1 via the contact and moment equations including strict bounds of width 10⁻³³
+    and nonattainment. Theorem 1.2 including the geometric formulation, a finite bound on an attaining
+    exponent and convergence of the maxima. The 5 placeholders in the independent challenge are
+    outside the solution import graph.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: LobeTrianglesClaim.value
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: LobeTrianglesClaim.digits
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: LobeTrianglesClaim.not_attained
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: LobeTrianglesClaim.fixed
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: LobeTrianglesClaim.limit
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+fidelity:
+  divergences: The Lean interface uses actual closed subsets of the plane and area. It specifies
+    a contact in [1.88, 1.89] by equations. The uniqueness of the limiting parameter, 48-place interval,
+    convergence of near-optimal exponents and unique maximizers for three finite examples are proved
+    in the paper and its separate calculations.
+review:
+  status: agent-reviewed
+  notes: Codex checked the formal declarations and correspondence to the manuscript. No independent
+    peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, sharp value specified by contact and moment conditions
+      lean: LobeTrianglesClaim.value
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, strict numerical enclosure of width 10⁻³³
+      lean: LobeTrianglesClaim.digits
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, no admissible ratio equals the supremum
+      lean: LobeTrianglesClaim.not_attained
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.2, bounded exponent and maximizing centered triangle
+      lean: LobeTrianglesClaim.fixed
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.2, strict comparison at fixed A and convergence
+      lean: LobeTrianglesClaim.limit
+      module: lean/Solution.lean
+      status: proved
+    - source: The normalized benchmark, strict bound below one and limiting ratios
+      lean: OMA.solution
+      module: lean/LobeTriangles/Survey.lean
+      status: proved
+    - source: Section 2, existence of a solution in the short bracket
+      lean: Lobe.Dual.zero_exists
+      module: lean/LobeTriangles/Gaussian.lean
+      status: proved
+    - source: Equation (2.3), value at contact
+      lean: Lobe.Dual.center1
+      module: lean/LobeTriangles/Gaussian.lean
+      status: proved
+    - source: Equation (2.3), tangency
+      lean: Lobe.Dual.center2
+      module: lean/LobeTriangles/Gaussian.lean
+      status: proved
+    - source: Section 2, second moment identity
+      lean: Lobe.Dual.tz
+      module: lean/LobeTriangles/Gaussian.lean
+      status: proved
+    - source: Section 2, the supporting line on the positive half-axis
+      lean: Lobe.Dual.tent_ge
+      module: lean/LobeTriangles/Gaussian.lean
+      status: proved
+    - source: Section 2, integral of the limiting profile
+      lean: Lobe.Dual.normJ_int
+      module: lean/LobeTriangles/Gaussian.lean
+      status: proved
+    - source: Section 2, feasibility in the limiting model
+      lean: Lobe.Dual.realized
+      module: lean/LobeTriangles/Gaussian.lean
+      status: proved
+    - source: Lemma 4.1, sufficiency of the logarithmic gain for the weak comparison
+      lean: Lobe.Dual.gain_suffices
+      module: lean/LobeTriangles/Quadrature.lean
+      status: proved
+    - source: Section 7, correctness of the local test
+      lean: Lobe.Dual.Center.localOK_spec
+      module: lean/LobeTriangles/Center.lean
+      status: proved
+    - source: Section 8, complete finite cover
+      lean: Lobe.Dual.Survey.complete
+      module: lean/LobeTriangles/Survey.lean
+      status: proved
+    - source: Theorem 1.1, sharp value in normalized coordinates
+      lean: Lobe.Dual.sharp_value
+      module: lean/LobeTriangles/Survey.lean
+      status: proved
+    - source: Theorem 1.1, refined numerical bounds in normalized coordinates
+      lean: Lobe.Dual.Precision.precise
+      module: lean/LobeTriangles/Precision.lean
+      status: proved
+    - source: Theorem 1.1, strictness in normalized coordinates
+      lean: Lobe.Dual.Strict.not_attained
+      module: lean/LobeTriangles/Nonattainment.lean
+      status: proved
+    - source: Section 4, passage from arbitrary base and height to normalized ratios
+      lean: Lobe.Dual.Geometry.same_supremum
+      module: lean/LobeTriangles/Geometry.lean
+      status: proved
+    - source: Theorem 1.1, statement for arbitrary coordinates with integral area
+      lean: Lobe.Dual.Geometry.answer
+      module: lean/LobeTriangles/Geometry.lean
+      status: proved
+    - source: Section 4, geometric area of a triangle
+      lean: Lobe.Dual.Plane.area_triangle
+      module: lean/LobeTriangles/PlaneArea.lean
+      status: proved
+    - source: Section 4, geometric area of the lobe
+      lean: Lobe.Dual.Plane.area_lobe
+      module: lean/LobeTriangles/PlaneArea.lean
+      status: proved
+    - source: Section 4, equality of area ratio sets
+      lean: Lobe.Dual.Plane.same_ratios
+      module: lean/LobeTriangles/PlaneArea.lean
+      status: proved
+    - source: Theorem 1.1, plane area formulation
+      lean: Lobe.Dual.Plane.answer
+      module: lean/LobeTriangles/PlaneArea.lean
+      status: proved
+    - source: Theorem 1.2, finite search bound and attainment
+      lean: Lobe.Fixed.maximum
+      module: lean/LobeTriangles/FixedExponent.lean
+      status: proved
+    - source: Theorem 1.2, maximum, strict comparison and convergence
+      lean: Lobe.Fixed.answer
+      module: lean/LobeTriangles/FixedExponent.lean
+      status: proved
+    - source: Proposition 2.2 and the 48-place interval
+      status: not-formalized
+      note: Uniqueness of the limiting parameter and the longer numerical enclosure use the paper
+        argument and separate rational computations.
+    - source: Theorem 1.3
+      status: not-formalized
+      note: The asymptotics of exponents and the three exact integer optimizations are proved on
+        paper with independent arithmetic. The formalized limit concerns the best ratios.
+acknowledgements: Dan asked the question. strickvl supplied the benchmark. The affine and approximation
+  arguments adapt contributions by bigdegenenergy and para1lel, the latter following ordinarybob.
+  The work of Zinc-acetate on even lobes and the contact analysis of yuka30240 informed the comparison.
+repository:
+  role: substantive-development

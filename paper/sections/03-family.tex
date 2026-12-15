@@ -1,0 +1,29 @@
+\section{A comparison uniform in the exponent}\label{sec:family}
+For $b=1-A^{-2}$ and $d=n/A^2$, the inequalities
+$-v/(1-v)\le\log(1-v)\le-v$ on $[0,1)$ give
+\[
+ K_{d/b}\le p_{A,n}\le K_d\quad\text{on }[-1,1],\qquad
+ J(d/b)\ge\sqrt b\,J(d).
+\]
+For the last inequality restrict the integral to
+$[-\sqrt b,\sqrt b]$ and substitute $x=\sqrt b\,y$. Both the maximal
+area of a triangle and the area of its containing region are monotone
+in the profile. Bounding these quantities separately gives
+\begin{equation}\label{eq:uniform}
+ \sqrt b\,\Rg(d/b)\le R_{A,n}\le\Rg(d)/\sqrt b .
+\end{equation}
+Taking $n=\lfloor DA^2\rfloor$ in the lower bound and maximizing over
+all $d$ in the upper bound proves $R_A\to W/J$. This gives
+$\rho\ge W/J$. For any asymptotically optimal sequence,
+$\Rg(n/A^2)\to\Rg(D)$. By Proposition~\ref{prop:unique}, outside
+$(D-\epsilon,D+\epsilon)$, for $0<\epsilon<D$, the function is at most
+$\max(\Rg(D-\epsilon),\Rg(D+\epsilon))<\Rg(D)$. This proves the
+convergence of exponents without a boundedness assumption on $n/A^2$.
+
+There is a second useful transfer, used in the formal proof. Choose
+$n=\lfloor DA^2\rfloor+1$. Then $p_{A,n}\le K$ and
+$p_{A,n}(bx)\ge bK(x)$ for $\abs{x}\le1$. For the latter apply the lower
+logarithm bound above and use
+$(D+1-b)b^2\le D(1-(1-b)b^2)$, which follows from $D>1$ and
+$1-2b^2+b^3\ge(1-b)b^2$. Thus one may shrink the limiting triangle by
+$b$ in each direction to obtain $R_A\ge b^2 W/J$.

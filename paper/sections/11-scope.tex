@@ -1,0 +1,33 @@
+\section{Scope of verification and credits}\label{sec:scope}
+In the accompanying project~\cite{repo}, the five comparison statements
+in \tx{Challenge.lean} use plane area and inclusion of closed triangles.
+The corresponding theorems in \tx{Solution.lean} give the sharp value
+by the contact and moment conditions with $1.88\le D\le1.89$, the
+strict 33-place enclosure, nonattainment, the finite bound with a
+maximizing triangle, and strict comparison and convergence for the best
+ratios. The proof of the sharp value needs only a solution of the
+contact equations in a short interval. The formal development includes
+the geometric normalization and the finite cover. The independent
+uniqueness argument in Proposition~\ref{prop:unique} identifies the
+contact with \eqref{eq:Psi}. This uniqueness argument, the 48-place
+computation, the convergence of exponents and the three integer
+optimizations are supplied by the paper and the indicated arithmetic
+programs. The theorem map in the repository records the distinction.
+
+An earlier computational approach~\cite{early} estimated a five-node
+Gaussian quadrature rule by bounding high derivatives. In that approach
+a bound for $\abs{Z^{(j)}}/(j-1)!$ for a logarithmic factor $Z$ included
+an erroneous extra division by $j-1$ for $j\ge3$. The three-node
+comparison in this paper is independent of that estimate.
+
+\subsection*{Acknowledgments}
+The problem is due to Dan~\cite{problem}. The benchmark formulation was
+contributed by \tx{strickvl}. The affine inclusion and transfer argument
+draw on work by \tx{bigdegenenergy} and \tx{para1lel}~\cite{affine,transfer},
+the latter following \tx{ordinarybob} (Left to Solve note 2398627).
+Work on even lobes by \tx{Zinc-acetate} (notes 1020063 and 1021684) and
+on the contact equations by \tx{yuka30240} (notes 2510500--2510507)
+helped identify the limiting comparison. The earlier formal submission
+is recorded in \cite{formal}. OpenAI Codex (GPT-6) was used extensively
+in the research, proof development, computer calculations, formalization,
+verification and writing.

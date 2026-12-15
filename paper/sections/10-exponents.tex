@@ -1,0 +1,131 @@
+\section{Three exact integer optimizations}\label{sec:integers}
+We now prove the finite assertions of Theorem~\ref{th:degree}. They
+require a comparison with every positive integer. The procedure below
+uses \eqref{eq:uniform} and local curvature in the exponent. It is
+independent of the proof of the global upper bound for asymmetric lobes.
+
+\subsection{Evaluating a competitor}
+Write $\lambda=A^{-2}$, $u=x^2$, $p=p_{A,n}$. The contact expression is
+\[
+ p-1-xp'=\left(1+u+\frac{2n\lambda u(1-u)}{1-\lambda u}\right)
+                       (1-\lambda u)^n-1 .
+\]
+Its derivative with respect to $u$ is $-p''(x)/2$. The quotient
+$p''(x)/(2(1-\lambda u)^{n-2})$ is
+\[
+ -(1-\lambda u)(1+n\lambda-(n+1)\lambda u)
+       +2un\lambda(2+(n-1)\lambda-(n+1)\lambda u).
+\]
+For the exponents considered below, $n>1$, $4n\lambda>1-\lambda$
+and $2(1-\lambda)^n<1$. The quadratic is concave, negative at zero
+and positive at one. Thus the contact expression starts at zero,
+increases and then decreases through exactly one zero in $(0,1)$.
+Since $-xp'/p=2u/(1-u)+2n\lambda u/(1-\lambda u)\ge-2\log p$,
+the half-height argument of Section~\ref{sec:limit} applies. The
+maximum area is precisely \eqref{eq:w}. This proof also works for real
+exponents under the same inequalities.
+
+For the values in Table~\ref{tab:integer} and their immediate neighbors,
+the program \tx{family\_exact.py} supplies an evaluation routine
+using the degree 91 and 92 partial sums of the binomial expansion.
+The absolute term ratio after index $i\ge2$ is at most $2/(i+1)$
+since $n\lambda\le2$ there. Integrals use the same weights as
+$J/2$ in Section~\ref{sec:precision}. The routine takes 122 bisections
+in $x$ from $[1/2,1]$, checking the signs throughout. For a final
+contact bracket $[l,r]$ the width lies between $l/(1-p(r))$ and
+$r/(1-p(l))$.
+
+\begin{table}[tb]
+\centering
+\caption{Rational evaluations. Each ratio lies strictly between the
+displayed decimal and that decimal plus $10^{-20}$. The last column
+uses the all-integer comparison in the text.}\label{tab:integer}
+\begin{tabular}{rrlc}
+\toprule
+$A$&$n$&$R_{A,n}$ truncated&Optimal\\
+\midrule
+10&188&0.89538227583272901025&yes\\
+100&18800&0.89552946578697193316&no\\
+100&18803&0.89552946621230877425&yes\\
+1000&1880001&0.89553093605199455666&no\\
+1000&1880215&0.89553093635929799262&yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+In particular, the trial $A=1000,n=1880001$ has a smaller ratio than
+the approximation $0.89553105$ in \cite{problem}. The fitted coefficient
+$1.880001$ there also differs from the limiting value $D$.
+
+\subsection{Excluding the two tails}
+For any $0<x\le1$, equation~\eqref{eq:w} gives
+$\Rg(d)\le x/((1-K_d(x))J(d))$. For $d=1,4,7/4,2$ use the trial points
+$0.87,0.505,0.70,0.667$, respectively. Upper bounds in order are
+\[
+                0.880942,\quad 0.889315,\quad 0.895407,\quad 0.895446.
+\]
+Here and in the curvature estimates below, degrees 39 and 40 suffice for
+the exponential and integrals, since the arguments are at most four.
+Use Proposition~\ref{prop:unique} on each side of $D$ and
+\eqref{eq:uniform}. At $A=10$ this excludes $d\le1$ and $d\ge4$ by
+comparison with $n=188$. For each of the 298 remaining competitors
+$101\le n\le399$, $n\ne188$, the program \tx{integer\_opt.py} uses
+22 bisections from $[0,1]$ to select a trial point for \eqref{eq:w}.
+The integral is exactly
+\[
+      \sum_{i=0}^n\frac{4\binom ni}{(-100)^i(2i+1)(2i+3)} .
+\]
+Each upper bound is below $0.895382200659438$. At $A=100,1000$ the
+same tail argument excludes $d\le7/4$ and $d\ge2$, since the bounds
+after division by $\sqrt{1-10^{-4}}$ are less than $0.8955294$.
+
+\subsection{Uniform strict concavity on the remaining interval}
+Fix $0<\lambda\le10^{-4}$ and allow $d=n\lambda$ to vary continuously
+on $[7/4,2]$. Set
+\[
+ \phi(u)=-\lambda^{-1}\log(1-\lambda u),\quad
+ p(u,d)=(1-u)\ee^{-d\phi(u)},\quad
+ L(u,d)=\tfrac12\log u-\log(1-p(u,d)).
+\]
+At the positive contact $u=u(d)$ we have $L_u=0$, $L_{uu}>0$ from
+the simple crossing. The log ratio is
+$K_*(d)=L(u(d),d)-\log(2\int_0^1 p(x^2,d)\dd x)$.
+Write $s=p/(1-p)$ at the contact. With $x$ distributed on $[0,1]$
+with density proportional to $p(x^2,d)$, differentiation gives
+\begin{align*}
+ s&=\frac1{2u(1/(1-u)+d\phi')},\qquad L_{dd}=\phi^2s(1+s),\\
+ L_{ud}&=\frac{\phi}{2u}(1+s)-\phi's,\\
+ L_{uu}&=s\left(\frac{2d\phi'}{1-u}+d(d-\lambda)(\phi')^2\right)
+                                               -\frac1{4u^2},\\
+ K_*''&=L_{dd}-L_{ud}^2/L_{uu}-\Var(\phi(x^2)).
+\end{align*}
+Indeed $p_u=-(1-p)/(2u)$ at contact, $u'=-L_{ud}/L_{uu}$ and the
+second derivative of the logarithm of the integral is the variance.
+The integrands and their derivatives are continuous on a compact set.
+
+Divide $[7/4,2]$ into 128 equal closed cells. On a cell $[a,c]$ put
+$\beta=0.9999$. Then $u\le\phi\le u/\beta$ and $1\le\phi'\le1/\beta$.
+The program constructs rational $0<l<r<1$ by 16 steps of bisection
+for each endpoint from $[1/4,3/4]$ and verifies
+\[
+ (1+l+2al(1-l))\ee^{-cl/\beta}>1,\qquad
+ (1+r+2cr(1-r)/\beta)\ee^{-ar}<1.
+\]
+These signs give $l<u(d)<r$ throughout the cell. With
+\begin{align*}
+ S&=\frac1{2l(1/(1-l)+a)},\qquad U=\tfrac12-(1/\beta-1/2)S,\\
+ V&=S\left(\frac{2c}{\beta(1-r)}+\frac{c^2}{\beta^2}\right)-\frac1{4r^2},
+\end{align*}
+we have $s\le S$, $L_{ud}\ge U$ and $0<L_{uu}\le V$. Define
+$M_j(v)=\int_0^1x^{2j}(1-x^2)\exp(-vx^2)\dd x$. Bounding the first
+and second moments separately, the program checks $U,V>0$ and
+\[
+ K_*''\le (r/\beta)^2S(1+S)-\frac{U^2}{V}
+          -\frac{M_2(c/\beta)}{M_0(a)}
+          +\left(\frac{M_1(a)}{\beta M_0(c/\beta)}\right)^2
+        \le-0.009526 .
+\]
+Thus differences of $K_*$ between successive grid points $n/A^2$
+decrease strictly. The two neighbor checks at each proposed maximum
+suffice. Rational evaluation gives $18803$ strictly above $18802,18804$
+at $A=100$, and $1880215$ strictly above $1880214,1880216$ at $A=1000$.
+This proves Theorem~\ref{th:degree}.
