@@ -1,63 +1,69 @@
 # Sharp triangle area ratios in lobes of real-rooted polynomials
 
-[Companion paper, v1.0.0](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/e1c97988a1762852df6718f8cca25b37a4ce6739/output/pdf/LobeTriangles.pdf) · [Statement map](formalization.yaml) · [Challenge](lean/Challenge.lean) · [Solution](lean/Solution.lean)
+**Chen Yanxi** · Lean 4.35.0 · [Release v1.1.0](https://github.com/yxchen-leo/polynomial-lobe-triangles/releases/tag/v1.1.0) · [Manuscript](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/output/pdf/LobeTriangles.pdf) · [Complete development](https://github.com/yxchen-leo/polynomial-lobe-triangles/tree/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc)
 
-Between consecutive zeros of a real-rooted polynomial, consider triangles under the graph with one side on the axis. Reflection allows either sign. The sharp area ratio $\rho$ satisfies
-$$
-0.895530951209085040898990814777983 < \rho < 0.895530951209085040898990814777984.
-$$
-No triangle attains it. For $A>1$ the polynomials $(1-x^2)(1-x^2/A^2)^n$ have a best positive integer exponent. Their best ratios tend to $\rho$ as $A$ tends to infinity.
+[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/docs/theorem-map.md)
 
-## Scope
+A triangle contained in a lobe of a real-rooted polynomial, with one side on the axis, covers a fraction strictly below 0.895530951209085040898990814777983917584743713412. The exact supremum lies less than 10⁻⁴⁸ below that number. The results characterize asymptotically optimal exponents in the symmetric family and prove three exact integer optima.
 
-Theorem 1.1 via the contact and moment equations including strict bounds of width 10⁻³³ and nonattainment. Theorem 1.2 including the geometric formulation, a finite bound on an attaining exponent and convergence of the maxima.
+[Dan's original question](https://mathoverflow.net/questions/441947) asks for the supremum. [Yaakov Baruch](https://mathoverflow.net/questions/441947/#comment1140883_441947) suggested the limiting profile. The [first version](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000036&version=1) compared five statements. This version identifies the full attainable set and the moment equation for the limiting profile. At outer roots 10, 100 and 1000 the unique optimal exponents are 188, 18803 and 1880215, respectively.
 
-The Lean interface uses actual closed subsets of the plane and area. It specifies a contact in [1.88, 1.89] by equations. The uniqueness of the limiting parameter, 48-place interval, convergence of near-optimal exponents and unique maximizers for three finite examples are proved in the paper and its separate calculations.
+The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1/statements/mo-441947.lean) asks for a bound below one and convergence of the proposed family. The formalization proves equality of the normalized and plane sets of ratios and derives both claims. [PR 294971](https://github.com/lefttosolve2/open-math-agents/pull/294971) contains an earlier proof of the catalogue statement. The proof in this project uses a three-node inequality independent of the superseded five-node estimate.
 
-## Reading the independent statements
+## Compared statements
 
-The [Comparator configuration](lean/comparator.json) selects the following results, in this order.
+- `LobeTrianglesClaim.value`. Theorem 1.1, sharp value specified by contact and moment conditions.
+- `LobeTrianglesClaim.digits`. Corollary of Theorem 1.1, the earlier strict interval of width 10⁻³³.
+- `LobeTrianglesClaim.not_attained`. Theorem 1.1, no admissible ratio equals the supremum.
+- `LobeTrianglesClaim.fixed`. Theorem 1.2, bounded exponent and maximizing centered triangle.
+- `LobeTrianglesClaim.limit`. Theorem 1.2, strict comparison at fixed A and convergence.
+- `LobeTrianglesClaim.digits48`. Theorem 1.1, the sharp value to 48 decimal places.
+- `LobeTrianglesClaim.rounding`. Section 10, six-place rounding and the stricter upper bound.
+- `LobeTrianglesClaim.range`. Section 9, all plane ratios.
+- `LobeTrianglesClaim.range_fixed`. Section 9, attainable ratios for fixed outer roots.
+- `LobeTrianglesClaim.range_slice`. Section 9, attainable ratios for a fixed exponent.
+- `LobeTrianglesClaim.eventual`. Section 9, eventual exact realization of every attainable ratio.
+- `LobeTrianglesClaim.normalized`. Section 4, normalization preserves the full set of ratios.
+- `LobeTrianglesClaim.normalized_family`. Section 2, centering preserves the family ratios.
+- `LobeTrianglesClaim.transfer`. The plane formulation implies the benchmark.
+- `LobeTrianglesClaim.catalogue`. The complete mo-441947 benchmark.
+- `LobeTrianglesClaim.root`. Proposition 2.2, a unique nonnegative root of the moment equation.
+- `LobeTrianglesClaim.location`. Section 2, strict enclosures for the parameter and the contact abscissa.
+- `LobeTrianglesClaim.contact`. Section 2, unique interior contact above the threshold.
+- `LobeTrianglesClaim.small`. Section 2, endpoint contact up to the threshold.
+- `LobeTrianglesClaim.shape`. Proposition 2.2, continuity, strict monotonicity on each side and the optimal value.
+- `LobeTrianglesClaim.uniform`. Section 3, uniform comparison for all outer roots and exponents.
+- `LobeTrianglesClaim.profile_limit`. Section 3, convergence of the best ratios for every finite limiting parameter.
+- `LobeTrianglesClaim.near`. Section 8, arbitrary near-optimal filled triangles determine the exponent scale.
+- `LobeTrianglesClaim.exponents`. Theorem 1.3, necessary and sufficient condition for asymptotically optimal exponents.
+- `LobeTrianglesClaim.optimal10`. Theorem 1.3, unique maximizing exponent for A = 10.
+- `LobeTrianglesClaim.optimal100`. Theorem 1.3, unique maximizing exponent for A = 100.
+- `LobeTrianglesClaim.optimal1000`. Theorem 1.3, unique maximizing exponent for A = 1000.
+- `LobeTrianglesClaim.row188`. Table 2, strict bounds for exponent 188 and both adjacent exponents.
+- `LobeTrianglesClaim.row18800`. Table 2, strict bounds for exponent 18800 and both adjacent exponents.
+- `LobeTrianglesClaim.row18803`. Table 2, strict bounds for exponent 18803 and both adjacent exponents.
+- `LobeTrianglesClaim.row1880001`. Table 2, strict bounds for exponent 1880001 and both adjacent exponents.
+- `LobeTrianglesClaim.row1880215`. Table 2, strict bounds for exponent 1880215 and both adjacent exponents.
 
-A `band` fills the closed vertical intervals between its bounding functions. The `lobe` uses the minimum and maximum of the polynomial and zero on the indicated interval. The polynomial splits over the reals and has the two endpoint zeros with no zero strictly between them. The `triangle` is the union of straight segments from the base to the apex. A base of positive length and nonzero signed height exclude degeneracy. Inclusion forces ordered distinct endpoints and a nonzero polynomial. Areas in `ratios` are real planar Lebesgue measures. The polynomial in `region A n` on $[-1,1]$ reduces to $(1-x^2)(1-x^2/A^2)^n$ for $A>1$, $n\ge1$. The set `family A` allows every such positive integer and every contained nondegenerate triangle, including off-center triangles. The function `gaussian` denotes $g$ below.
-
-- `LobeTrianglesClaim.value`. There exist $1.88\le d\le1.89$ and $0<t<w<1$. For $g(x)=(1-x^2)e^{-dx^2}$ the line $1-x/w$ lies below $g$ for every $x\ge0$, with equality at $t$ and $1/(w-t)=2t/(1-t^2)+2dt$. The moment identity is $(w-t)t=\int_{-1}^1 x^2g(x)\,dx/\int_{-1}^1 g(x)\,dx$. The supremum of `ratios` is $w/\int_{-1}^1 g(x)\,dx$. This asserts existence of suitable parameters.
-
-- `LobeTrianglesClaim.digits`. The supremum lies strictly between the two consecutive multiples of $10^{-33}$ in the display above.
-
-- `LobeTrianglesClaim.not_attained`. The supremum does not belong to `ratios`. Every admissible triangle therefore has a strictly smaller ratio.
-
-- `LobeTrianglesClaim.fixed`. For each real $A>1$, the set `family A` has a greatest element. An attaining triangle can be chosen with vertices $(-w,0),(w,0),(0,h)$ for some $w,h>0$ and integer $1\le n\le2000\lceil100000A^4\rceil$.
-
-- `LobeTrianglesClaim.limit`. For every $A>1$, the family supremum is strictly less than the unrestricted one. As $A$ tends to positive infinity, the family suprema converge to the unrestricted supremum.
-
-The challenge states 5 proof obligations. Its placeholders are intentional. The solution imports the proof modules separately. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. They express propositional extensionality, classical choice and soundness of quotients. The [statement map](formalization.yaml) records the correspondence with the paper, assumptions and items outside the formal proof.
+The normalized sets agree with the plane sets for the global problem and for each outer root A > 1. The catalogue asks for a supremum below one and a limit. It omits the actual value, nonattainment and the exponent assertions. Lean uses doubled moments on the symmetric interval, compares the best Gaussian ratios by maximizing a secant slope, bounds 66-term sums directly, and uses interval tests on integers plus an infinite tail estimate. The alternate bisections, independent curvature checks, data search and the historical correction are outside the formal proof.
 
 ## Verification
 
-Use Lean 4.35.0 with the checked-in Lake manifest. Run the following from the directory containing `lakefile.toml`.
+The only allowed axioms are `Classical.choice`, `Quot.sound` and `propext`. The independent statement file imports no proof modules. Its 32 placeholders specify the questions. The solution supplies the proofs. The configuration, sources of the proofs and pinned dependencies are identical to those in the linked release.
+
+From the repository root, with Git and elan installed, run the following commands. The final command uses Linux with bubblewrap and user namespaces enabled.
 
 ```sh
+cd lean
 lake exe cache get
-lake build Solution
-lake build Challenge
+lake build Challenge Solution
+lake comparator --config comparator.json
 ```
 
-## Sources and contributions
+For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
 
-[Original question or sequence](https://mathoverflow.net/questions/441947) · [Earlier public record](https://github.com/lefttosolve2/open-math-agents/pull/294971)
+## Authorship and use
 
-Dan asked the question. strickvl supplied the benchmark. The affine and approximation arguments adapt contributions by bigdegenenergy and para1lel, the latter following ordinarybob. The work of Zinc-acetate on even lobes and the contact analysis of yuka30240 informed the comparison.
+Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
 
-The geometric question concerns area over the full family of real-rooted polynomials and over a family with prescribed outer roots. The earlier normalized comparison and approximation lemmas are ingredients. The statements here quantify over planar triangles and include nonattainment, optimization in the multiplicity and convergence of the optimal ratios. A superseded preliminary argument involving Gaussian quadrature is discussed in Section 11 of the paper. Its five-point estimate is not used here.
-
-The formal development covers asymmetric lobes, arbitrary triangles with a side on the axis, nonattainment and a maximizing exponent at each fixed outer root. A separate arithmetic implementation rechecks the finite cover. The paper adds an analysis of the optimal multiplicities.
-
-The linked paper and the code in this repository were developed together. The code reorganizes and extends the earlier development in the same account. It retains the external contributions and ports the earlier work to the stated toolchain. Priority for the result as a whole has not been established.
-
-See also the [earlier standalone formalization](https://github.com/yxchen-leo/open-math-agents/tree/c62c4031d2976ff07198bdcf88b1324941ca846b/research/mo-441947) and the [detailed attribution](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/e1c97988a1762852df6718f8cca25b37a4ce6739/docs/contributions.md).
-
-OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization, computation, verification and writing. The human author and responsible maintainer is Chen Yanxi. The reported checking comprised machine verification and a Codex review of the statements against the manuscript. No independent human review or endorsement is claimed.
-
-## License
-
-The files in this snapshot are distributed under [Apache-2.0](LICENSE). See the [notice](NOTICE) and the [upstream notice](lean/UPSTREAM-NOTICE.txt). The separately linked paper is outside this distribution.
+The contents of this branch are distributed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The manuscript retains its separate copyright.
