@@ -4,7 +4,7 @@
 
 [Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/14d00dfa4c1f6933abc32bcf68a0972259858ac3/docs/theorem-map.md)
 
-The largest possible fraction of a polynomial lobe covered by an inscribed triangle with a side on the axis has an unattained supremum near 0.895530951209085. We give a 48-place enclosure, characterize the sequences of asymptotically optimal exponents in the proposed family and determine the unique integer maximizers at outer roots 10, 100 and 1000.
+In a lobe of a real-rooted polynomial, inscribe a triangle with one side on the axis. The area ratios over all lobes form (0, ρ), where ρ ≈ 0.895530951209085. For each outer root A > 1 the symmetric family fills (0, R(A)] and each fixed integer exponent n ≥ 1 gives (0, R(A,n)]. Each ratio in (0, ρ) occurs in this family for all sufficiently large A. We bound ρ to 48 decimal places, characterize asymptotically optimal exponents and find the unique best exponents at A = 10, 100 and 1000.
 
 Between consecutive distinct zeros of a real-rooted polynomial, the graph and the horizontal axis bound a lobe. [Dan asked](https://mathoverflow.net/questions/441947) what fraction of the lobe an inscribed triangle can cover if one side lies on the axis. The apex can project outside that side. The polynomial may have repeated roots, and the lobe may lie on either side of the axis.
 
