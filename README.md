@@ -1,14 +1,22 @@
 # Sharp triangle area ratios in lobes of real-rooted polynomials
 
-**Chen Yanxi** · Lean 4.35.0 · [Release v1.1.0](https://github.com/yxchen-leo/polynomial-lobe-triangles/releases/tag/v1.1.0) · [Manuscript](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/output/pdf/LobeTriangles.pdf) · [Complete development](https://github.com/yxchen-leo/polynomial-lobe-triangles/tree/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc)
+**Chen Yanxi** · Lean 4.35.0 · [Release v1.2.0](https://github.com/yxchen-leo/polynomial-lobe-triangles/releases/tag/v1.2.0) · [Manuscript](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/14d00dfa4c1f6933abc32bcf68a0972259858ac3/output/pdf/LobeTriangles.pdf) · [Complete development](https://github.com/yxchen-leo/polynomial-lobe-triangles/tree/14d00dfa4c1f6933abc32bcf68a0972259858ac3)
 
-[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/docs/theorem-map.md)
+[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/14d00dfa4c1f6933abc32bcf68a0972259858ac3/docs/theorem-map.md)
 
-A triangle contained in a lobe of a real-rooted polynomial, with one side on the axis, covers a fraction strictly below 0.895530951209085040898990814777983917584743713412. The exact supremum lies less than 10⁻⁴⁸ below that number. The results characterize asymptotically optimal exponents in the symmetric family and prove three exact integer optima.
+The largest possible fraction of a polynomial lobe covered by an inscribed triangle with a side on the axis has an unattained supremum near 0.895530951209085. We give a 48-place enclosure, characterize the sequences of asymptotically optimal exponents in the proposed family and determine the unique integer maximizers at outer roots 10, 100 and 1000.
 
-[Dan's original question](https://mathoverflow.net/questions/441947) asks for the supremum. [Yaakov Baruch](https://mathoverflow.net/questions/441947/#comment1140883_441947) suggested the limiting profile. The [first version](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000036&version=1) compared five statements. This version identifies the full attainable set and the moment equation for the limiting profile. At outer roots 10, 100 and 1000 the unique optimal exponents are 188, 18803 and 1880215, respectively.
+Between consecutive distinct zeros of a real-rooted polynomial, the graph and the horizontal axis bound a lobe. [Dan asked](https://mathoverflow.net/questions/441947) what fraction of the lobe an inscribed triangle can cover if one side lies on the axis. The apex can project outside that side. The polynomial may have repeated roots, and the lobe may lie on either side of the axis.
 
-The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/06537fe7f765fbcb41d3d5cb7c632e0e80a3d6f1/statements/mo-441947.lean) asks for a bound below one and convergence of the proposed family. The formalization proves equality of the normalized and plane sets of ratios and derives both claims. [PR 294971](https://github.com/lefttosolve2/open-math-agents/pull/294971) contains an earlier proof of the catalogue statement. The proof in this project uses a three-node inequality independent of the superseded five-node estimate.
+**The supremum is approximately 0.895530951209085. No triangle attains it.** More precisely, put
+
+$$
+r_0 = 0.895530951209085040898990814777983917584743713411.
+$$
+
+The supremum $\rho$ satisfies $r_0 \lt \rho \lt r_0 + 10^{-48}$. Every positive ratio below $\rho$ occurs.
+
+The normalized ratios and the geometric ratios give the same set, both globally and for each admissible outer root. The additional targets cover moving contacts, finite comparisons and high-precision evaluations. The finite comparisons concern the three stated outer roots.
 
 ## Compared statements
 
@@ -44,12 +52,22 @@ The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/b
 - `LobeTrianglesClaim.row18803`. Table 2, strict bounds for exponent 18803 and both adjacent exponents.
 - `LobeTrianglesClaim.row1880001`. Table 2, strict bounds for exponent 1880001 and both adjacent exponents.
 - `LobeTrianglesClaim.row1880215`. Table 2, strict bounds for exponent 1880215 and both adjacent exponents.
+- `LobeTrianglesClaim.gaussianDerivative`. Section 2.3. Above log 2 the Gaussian optimum is differentiable and the sign of its derivative agrees with the moment test.
+- `LobeTrianglesClaim.gaussianBounds`. Section 10.5. Four strict Gaussian bounds.
+- `LobeTrianglesClaim.trialBounds`. Section 10.5. Strict bound for every one of the 298 interior competitors at A = 10.
+- `LobeTrianglesClaim.curvatureBound`. Section 10.6. Twice differentiability and the uniform curvature bound, including both endpoints.
+- `LobeTrianglesClaim.strictConcavity`. Section 10.6. Strict concavity on the full closed interval.
+- `LobeTrianglesClaim.digits25_188`. Section 10.4. Ratios to 25 decimal places for A = 10, n = 187, 188, 189.
+- `LobeTrianglesClaim.digits25_18800`. Section 10.4. Ratios to 25 decimal places for A = 100, n = 18799, 18800, 18801.
+- `LobeTrianglesClaim.digits25_18803`. Section 10.4. Ratios to 25 decimal places for A = 100, n = 18802, 18803, 18804.
+- `LobeTrianglesClaim.digits25_1880001`. Section 10.4. Ratios to 25 decimal places for A = 1000, n = 1880000, 1880001, 1880002.
+- `LobeTrianglesClaim.digits25_1880215`. Section 10.4. Ratios to 25 decimal places for A = 1000, n = 1880214, 1880215, 1880216.
 
-The normalized sets agree with the plane sets for the global problem and for each outer root A > 1. The catalogue asks for a supremum below one and a limit. It omits the actual value, nonattainment and the exponent assertions. Lean uses doubled moments on the symmetric interval, compares the best Gaussian ratios by maximizing a secant slope, bounds 66-term sums directly, and uses interval tests on integers plus an infinite tail estimate. The alternate bisections, independent curvature checks, data search and the historical correction are outside the formal proof.
+The normalized and plane sets of ratios coincide globally and for each outer root A > 1. The catalogue asks for a supremum below one and a limit. It omits the actual value, nonattainment and the exponent assertions. Lean doubles the moments by symmetry and checks the 48-place bound with 66-term sums. It uses 512 central cells to prove the pivot margins. The independent Python calculation uses 64. The two proofs of integer optimality use interval estimates and the second derivative of the optimized log ratio, respectively. Python searches and the historical correction remain separate.
 
 ## Verification
 
-The only allowed axioms are `Classical.choice`, `Quot.sound` and `propext`. The independent statement file imports no proof modules. Its 32 placeholders specify the questions. The solution supplies the proofs. The configuration, sources of the proofs and pinned dependencies are identical to those in the linked release.
+The only allowed axioms are `Classical.choice`, `Quot.sound` and `propext`. The independent statement file imports no proof modules. Its 42 placeholders specify the questions. The solution supplies the proofs. The configuration, sources of the proofs and pinned dependencies are identical to those in the linked release.
 
 From the repository root, with Git and elan installed, run the following commands. The final command uses Linux with bubblewrap and user namespaces enabled.
 
@@ -60,10 +78,10 @@ lake build Challenge Solution
 lake comparator --config comparator.json
 ```
 
-For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
+For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/14d00dfa4c1f6933abc32bcf68a0972259858ac3/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
 
 ## Authorship and use
 
-Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
+Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/14d00dfa4c1f6933abc32bcf68a0972259858ac3/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
 
 The contents of this branch are distributed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The manuscript retains its separate copyright.

@@ -1,5 +1,5 @@
 Sharp triangle area ratios in lobes of real-rooted polynomials
-Lean sources of repository release v1.1.0
+Lean sources of repository release v1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -21,8 +21,8 @@ https://github.com/yxchen-leo/open-math-agents/tree/c62c4031d2976ff07198bdcf88b1
 
 Changes in the first edition included splitting the proof into modules, porting to
 Lean 4.35.0, adding independent paper statements and providing verification
-tools. The original contributors retain credit for their respective work.
-OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+tools in the full release. The original contributors retain credit for their respective work.
+OpenAI Codex (GPT-6) was used extensively. See the full release for contribution details.
 
 Version 1.1.0 includes the moment equation, the equivalence for optimal
 exponents, the integer bounds and two exact normalization results.
@@ -30,6 +30,10 @@ Yaakov Baruch suggested the limiting profile on MathOverflow.
 OpenAI Codex (gpt-6.3-astra) assisted with the new formal proofs, checks
 and exposition. The article and its typeset copies retain separate rights.
 
+Version 1.2.0 adds Lean proofs of the moving-contact formulas, the second
+comparison of the integer maxima, the strict numerical margins and the
+trial counts. The additional code and revised text retain their respective
+licenses and the attribution above.
 
 Full source and development history
-https://github.com/yxchen-leo/polynomial-lobe-triangles/tree/dbba9ca0a5221cadfc09fb9ad90fbd3f95c8f0fc
+https://github.com/yxchen-leo/polynomial-lobe-triangles/tree/14d00dfa4c1f6933abc32bcf68a0972259858ac3
